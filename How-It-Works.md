@@ -48,7 +48,7 @@ Audio visualization common requires some form of "beat detection". There are man
 
 Since shader texture samplers are accessed as a 0.0 to 1.0 floating point range, bass up to 100H is 0.0 to 0.0929, although it is simpler to use 0.0 to 0.1. In practice, you will find that exactly 0.0 often has an undesirably strong signal, so it's common to add a small offset like 0.001.
 
-## Audio to Graphical Texture Data
+## Audio to Texture Conversion
 
 The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by properties in the `EyeCandyCaptureConfig` class: `NormalizeRMSVolumePeak`, `NormalizeFrequencyMagnitudePeak`, and `NormalizeFrequencyDecibelsPeak`.
 
