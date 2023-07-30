@@ -6,7 +6,7 @@ Once this is done and eyecandy has connected to the loopback capture device, the
 
 All of this work takes place in the `AudioCaptureProcessor` class, and the resulting data buffers are made available in an `AudioData` object held by that class. (Technically, since audio capture happens on a background thread, audio data is double-buffered to minimize locking requirements by data consumers -- the code which converts the audio data to texture graphic buffers.)
 
-Currently, eyecandy supports three types of audio post-processing: RMS Volume, FFT Frequency Magnitude, and FFT Frequency Decibels. All, some, or none of the post-processing calcs are performed, based on the requirements of the program consuming the data. The requirements are controlled by a simple set of flags in an instance of the `AudioProcessingRequirements` record. These can be changed as the program runs.
+Currently, eyecandy supports four types of audio post-processing: RMS Volume, FFT Frequency Magnitude, FFT Frequency Decibels, and something similar to the way the browser WebAudio API produces Decibel data. All, some, or none of the post-processing calcs are performed, based on the requirements of the program consuming the data. The requirements are controlled by a simple set of flags in an instance of the `AudioProcessingRequirements` record. These can be changed as the program runs.
 
 ## PCM Wave Data
 
@@ -41,6 +41,12 @@ Decibels (dB) are a measurement of sound intensity, or the power level of a sign
 Although decibel data is represented as an array of `double` values, in practice the range of values you'll see is zero to about 90. Although this is a much smaller range of possible values than you'll see in the equivalent magnitude data, the _majority_ of the magnitude data will show much, much smaller numbers.
 
 Library users can read this from `AudioData.FrequencyDecibels`.
+
+## WebAudio Decibels
+
+The WebAudio specification is highly technical, but [this](https://gist.github.com/soulthreads/2efe50da4be1fb5f7ab60ff14ca434b8) claims to "translate" those formulas, and has additional information about how Shadertoy uses WebAudio data. I'm not sure if that "translation" is accurate, because the result doesn't look anything like Shadertoy data, so currently the library's WebAudio output is just the standard FFT Decibel Power calculation with the "smoothing" step applied from that document. It does look reasonably similar to the Shadertoy output, except that Shadertoy seems to show greater amplitude variations (possibly because it runs at about 4% of the framerate of the eyecandy "frag" demo running the same shader code.
+
+Library users can read this from `AudioData.FrequencyWebAudioDecibels`.
 
 ## Frequency and Beat Detection
 
