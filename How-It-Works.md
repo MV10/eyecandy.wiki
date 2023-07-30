@@ -50,6 +50,9 @@ Since shader texture samplers are accessed as a 0.0 to 1.0 floating point range,
 
 ## Audio to Texture Conversion
 
-The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by properties in the `EyeCandyCaptureConfig` class: `NormalizeRMSVolumePeak`, `NormalizeFrequencyMagnitudePeak`, and `NormalizeFrequencyDecibelsPeak`.
+The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by three properties in the `EyeCandyCaptureConfig` class:
+* `NormalizeRMSVolumePeak`
+* `NormalizeFrequencyMagnitudePeak`
+* `NormalizeFrequencyDecibelsPeak`
 
 This conversion happens in the `AudioTextureEngine` class. There is more discussion on the wiki pages which explain the available audio textures.
