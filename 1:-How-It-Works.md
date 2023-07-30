@@ -10,7 +10,7 @@ Currently, eyecandy supports three types of audio post-processing: RMS Volume, F
 
 ## PCM Wave Data
 
-The raw PCM data is buffered as an array of 1,024 16-bit short integers, which means the supplied data will be in the +/-32767 range. The true values you'll see are actually even smaller than that. Since this is a zero-crossing signal (think of a sine wave), you will see both negative and positive values in the data.
+The raw PCM data is buffered as an array of 1,024 16-bit short integers, which means the supplied data will be in the +/-32767 range. The true values you'll see are actually about half of that range, min/max. Since this is a zero-crossing signal (think of a sine wave), you will see both negative and positive values in the data.
 
 Library users can read this from `AudioData.Wave`.
 
