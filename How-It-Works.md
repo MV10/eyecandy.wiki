@@ -30,11 +30,15 @@ The library relies on Scott Harden's excellent [FftSharp](https://github.com/swh
 
 Once we have run the FFT calculations, the FftSharp library can output signal power data as Frequency Magnitude. This is a measurement _relative_ to the other frequency components of the signal. It is probably the most accurate measurement, but the data is "subtle" and it can be difficult to work with in the context of audio visualization.
 
+Although magnitude data is represented as an array of `double` values, in practice the range of values you'll see is zero to about 6500.
+
 Library users can read this from `AudioData.FrequencyMagnitude`.
 
 ## FFT Frequency Decibels
 
 Decibels (dB) are a measurement of sound intensity, or the power level of a signal. There is a direct relationship between Frequency Magnitude and Decibel data, but dB data is "stronger" in the sense that the range of values and variation is larger. This makes it easier to work with in the context of audio visualization.
+
+Although decibel data is represented as an array of `double` values, in practice the range of values you'll see is zero to about 90. Although this is a much smaller range of possible values than you'll see in the equivalent magnitude data, the _majority_ of the magnitude data will show much, much smaller numbers.
 
 Library users can read this from `AudioData.FrequencyDecibels`.
 
@@ -43,3 +47,9 @@ Library users can read this from `AudioData.FrequencyDecibels`.
 Audio visualization common requires some form of "beat detection". There are many ways to tackle this problem, but the easiest is to simply focus on the bass ranges of the frequency spectrum. A strong bass-note is a relatively reliable indication of the beat. The FFT section explained that frequency calculations require 2048 audio samples to produce frequency power values. We can use this to calculate that each frequency data point represents 10.77Hz (44100 / 2 / 2048 = 22050 / 2048 = 10.77Hz). If we define "bass" as 100Hz or less, this means approximately the first 9 or 10 array indices are the bass frequencies (100 / 10.77 = 9.29). 
 
 Since shader texture samplers are accessed as a 0.0 to 1.0 floating point range, bass up to 100H is 0.0 to 0.0929, although it is simpler to use 0.0 to 0.1. In practice, you will find that exactly 0.0 often has an undesirably strong signal, so it's common to add a small offset like 0.001.
+
+## Audio to Graphical Texture Data
+
+The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by properties in the `EyeCandyCaptureConfig` class: `NormalizeRMSVolumePeak`, `NormalizeFrequencyMagnitudePeak`, and `NormalizeFrequencyDecibelsPeak`.
+
+This conversion happens in the `AudioTextureEngine` class. There is more discussion on the wiki pages which explain the available audio textures.
