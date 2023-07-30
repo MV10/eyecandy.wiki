@@ -10,7 +10,8 @@ Most texture widths match the sample count, defined in the audio config, and the
 * `AudioTextureWaveHistory` - The raw 16-bit PCM wave sample data provided by the OpenAL library. This contains both positive and negative values. This is a full-width history texture.
 * `AudioTextureFrequencyMagnitudeHistory` - A frequency analysis represented by a magnitude calculation. This data is "subtle" and will probably benefit from magnification (apply a multiplier). This is a full-width history texture.
 * `AudioTextureFrequencyDecibelHistory` - A frequency analysis represented by decibel level. This data has strong signals compared to the FFT magnitude calculation. This is a full-width history texture.
-* `AudioTextureShadertoy` - A non-history texture similar to audio data provided by the Shadertoy website. The y=0 row represents frequency magnitude data, and the y=1 row represents the raw PCM wave data.
+* `AudioTextureShadertoy` - A non-history texture similar to audio data provided by the Shadertoy website. The y=0 row represents frequency Decibel data with post-processing similar to the way the browser WebAudio API works, and the y=1 row represents the raw PCM wave data.
 * `AudioTexture4ChannelHistory` - This combines all currenly available data into a single texture. Unlike the other textures, all four RGBA channels are used. Red is volume, Green is raw PCM, Blue is frequency magnitude, and Alpha is frequency decibels. This is a full-width history texture.
+* `AudioTextureWebAudioHistory` - Represents decibel data _similar_ to the output from the browser WebAudio API. This is a full-width history texture.
 
 Note that you can subclass the `AudioTexture` abstract class and create your own audio interpretations. There are only a few requirements in the constructor, then you just populate the `ChannelBuffer` array with data from the `AudioCaptureProcessor.Buffers` arrays.
