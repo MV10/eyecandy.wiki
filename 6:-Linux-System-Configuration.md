@@ -1,6 +1,6 @@
 (TODO)
 
-Short version: we'll use Pulse Audio. 
+Short version: we'll use Pulse Audio and we have to install GLFW.
 
 But it's Linux, so there isn't a "short version".
 
