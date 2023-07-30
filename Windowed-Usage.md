@@ -1,0 +1,17 @@
+(TODO: Provide a more detailed explanation. This was moved from the original quick-and-dirty README.)
+
+At a high level, these are the extra steps compared to a regular OpenTK `GameWindow` scenario:
+
+* Create an `EyeCandyCaptureConfig` object to define audio capture parameters
+* Create an `EyeCandyWindowConfig` object to define your window characteristics
+    * Set the size: `config.OpenTKNativeWindowSettings.Size = (960, 540);`
+    * Set the vert: `config.VertexShaderPathname = "Subdir/filename.vert";`
+    * Set the frag: `config.FragmentShaderPathname = "Subdir/filename.frag";`
+* Create a window object derived from `BaseWindow`
+* In the window constructor, create an `AudioTextureEngine` object
+* Call `engine.Create<AudioTextureXXXX>(...)` to define the textures you'll use
+* Among your other OpenGL calls, in the `OnRenderFrame` event...
+    * Call `engine.UpdateTextures();`
+    * Call `engine.SetTextureUniforms(Shader);`
+
+Refer to the Wave or Frag classes in the `demo` project for relatively easy-to-follow examples of this. The Wave demo works similarly to VertexShaderArt (the work is performed in a vertex shader based on an array of sequential integers), and the Frag demo works similarly to Shadertoy (the work is performed in a frag shader on a quad that simply covers the entire display surface).
