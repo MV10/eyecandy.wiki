@@ -1,0 +1,3 @@
+(TODO)
+
+Short version: we'll use Pulse Audio. I've done this on a Raspberry Pi, but that's it so far...
