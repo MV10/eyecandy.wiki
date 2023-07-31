@@ -42,11 +42,11 @@ Although decibel data is represented as an array of `double` values, in practice
 
 Library users can read this from `AudioData.FrequencyDecibels`.
 
-## WebAudio Decibels
+## WebAudio
 
-The WebAudio specification is highly technical, but [this](https://gist.github.com/soulthreads/2efe50da4be1fb5f7ab60ff14ca434b8) claims to "translate" those formulas, and has additional information about how Shadertoy uses WebAudio data. I'm not sure if that "translation" is accurate, because the result doesn't look anything like Shadertoy data, so currently the library's WebAudio output is just the standard FFT Decibel Power calculation with the "smoothing" step applied from that document. It does look reasonably similar to the Shadertoy output, except that Shadertoy seems to show greater amplitude variations (possibly because it runs at about 4% of the framerate of the eyecandy "frag" demo running the same shader code.
+The WebAudio specification is highly technical, but [this](https://gist.github.com/soulthreads/2efe50da4be1fb5f7ab60ff14ca434b8) claims to "translate" those formulas, and has additional information about how Shadertoy uses WebAudio data. I'm not sure if that "translation" is accurate, because the result doesn't look anything like Shadertoy data, so currently the library's WebAudio output is just the standard FFT Decibel Power calculation with the "smoothing" step applied from that document, and a different divisor for normalization. Running the "frag" demo side-by-side with my Shadertoy code using the same shader, the output is very similar. This data also usually produces good results with VertexShaderArt adaptations.
 
-Library users can read this from `AudioData.FrequencyWebAudioDecibels`.
+Library users can read this from `AudioData.FrequencyWebAudio`.
 
 ## Frequency and Beat Detection
 
@@ -56,9 +56,10 @@ Since shader texture samplers are accessed as a 0.0 to 1.0 floating point range,
 
 ## Audio to Texture Conversion
 
-The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by three properties in the `EyeCandyCaptureConfig` class:
+The audio data fed to the shaders as texture buffers is actually a nearly-direct copy of the audio buffers described above, normalized to a 0.0 to 1.0 `float` according to upper bounds defined by properties in the `EyeCandyCaptureConfig` class:
 * `NormalizeRMSVolumePeak`
 * `NormalizeFrequencyMagnitudePeak`
 * `NormalizeFrequencyDecibelsPeak`
+* `NormalizeWebAudioPeak`
 
 This conversion happens in the `AudioTextureEngine` class. There is more discussion on the wiki pages which explain the available audio textures.
