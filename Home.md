@@ -14,4 +14,4 @@ _Major Dependencies_
 * [FftSharp](https://github.com/swharden/FftSharp)
 * .NET 6.x
 
-Raspberry Pi will require OpenGL ES 3.2, and although the Pi is no longer an important target from me, everything in the library, the visualization program I'm writing, and the shaders, are still currently pegged to that version -- mostly because I'm converting WebGL-based shaders right now, and WebGL is sort of similar to OpenGL ES.
+Raspberry Pi will require OpenGL ES 3.2, and although the Pi is no longer an important target from me, everything in the library, the visualization program I'm writing, and the shaders, are still currently pegged to that version -- mostly because I'm converting WebGL-based shaders right now, and WebGL is based on OpenGL ES 2.0.
