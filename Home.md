@@ -5,9 +5,11 @@ The eyecandy library has several basic parts:
 * Audio texture representations
 * Windowing and shader base/helper clases
 
-This wiki explains these parts of the library and how to use them. 
+This wiki explains the technical aspects of the library and how to write programs using the library. It is oriented to developers who are already familiar with .NET6 development. 
 
-Since only developers will care about a library, I assume you are already using (or able to obtain) the .NET SDK and Visual Studio or some other IDE. For help setting up the other parts of your system, refer to the [Windows](https://github.com/MV10/monkey-hi-hat/wiki/1.-Windows-Quick%E2%80%90Start) or [Linux](https://github.com/MV10/monkey-hi-hat/wiki/2.-Linux-Quick%E2%80%90Start) Quick-Start pages in the monkey-hi-hat wiki. Although that wiki is about the visualization program which uses eyecandy, nearly all of the setup process is actually in support of eyecandy.
+If you're just looking for a visualizer, you should look at my [monkey-hi-hat](https://github.com/MV10/monkey-hi-hat) application instead. A Windows binary is available in the [Releases](https://github.com/MV10/monkey-hi-hat/releases) section, and usage is detailed in the [wiki](https://github.com/MV10/monkey-hi-hat/wiki). 
+
+There users and developers alike will also find help setting up your Windows or Linux system for audio loopback in the Quick-Start sections, as well as help understanding audio textures and porting or creating visualization shaders, which are also important topics for writing your own eyecandy-based application.
 
 _Major Dependencies_
 
@@ -16,5 +18,3 @@ _Major Dependencies_
 * [OpenAL Soft](https://github.com/kcat/openal-soft)
 * [FftSharp](https://github.com/swharden/FftSharp)
 * .NET6
-
-Raspberry Pi will require OpenGL ES 3.2, and although the Pi is no longer an important target from me, everything in the library, the visualization program I'm writing, and the shaders, are still currently pegged to that version -- mostly because I'm converting WebGL-based shaders right now, and WebGL is based on OpenGL ES 2.0.
