@@ -4,7 +4,7 @@ The eyecandy library has several basic parts:
 * Audio texture representations
 * Windowing and shader base/helper clases
 
-This wiki explains these parts of the library and how to use them. It also explains how to configure Windows and Linux audio loopback, since that is required to intercept the audio being played on the computer, and how to get GLFW support on Raspberry Pi (currently Raspbian, which is based on Debian 11 aka Bullseye), and how to enable OpenGL ES version 3.2 on that version of the Pi OS.
+This wiki explains these parts of the library and how to use them. It also explains how to configure Windows and Linux audio loopback, since that is required to intercept the audio being played on the computer, and how to get GLFW support on Raspberry Pi OS (currently based on Debian 11 aka Bullseye), and how to enable OpenGL ES version 3.2 on that version of the Pi OS.
 
 _Major Dependencies_
 
