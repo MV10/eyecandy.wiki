@@ -11,7 +11,7 @@ If you're just looking for a visualizer, you should look at my [monkey-hi-hat](h
 
 There users and developers alike will also find help setting up your Windows or Linux system for audio loopback in the Quick-Start sections, as well as help understanding audio textures and porting or creating visualization shaders, which are also important topics for writing your own eyecandy-based application.
 
-Although the original plan was to use a Raspberry Pi 4B, GPU performance is worse than expected. Also since they're currently stuck on the very old OpenGL ES 3.1 (with some 3.2 capabilities) it can't support some of the features I want in the monkey-hi-hat program. Consequently, as of the v2 release, the default GL setting has changed to `BaseWindow.ForceOpenGLES3dot2 = false`. This means the OpenTK default of full-API OpenGL 3.3 will be used by this library unless you override it. The monkey-hi-hat project is targeting GL 4.6, which is supposedly the last version while the Khronos Foundation disappears down the rabbit-hole of the "new" Vulkan API.
+Although the original plan was to use a Raspberry Pi 4B, GPU performance is worse than expected. Also since they're currently stuck on the very old OpenGL ES 3.1 (with some 3.2 capabilities) it can't support some of the features I want in the monkey-hi-hat program. Consequently, as of the v2 release, the default GL setting has changed to `BaseWindow.ForceOpenGLES3dot2 = false`. This means the OpenTK default of full-API OpenGL 3.3 will be used by this library unless you override it. The monkey-hi-hat project is targeting GL 4.5, which is supposedly the last version while the Khronos Foundation disappears down the rabbit-hole of the "new" Vulkan API.
 
 _Major Dependencies_
 
