@@ -5,9 +5,9 @@ The eyecandy library has several basic parts:
 * Audio texture representations
 * Windowing and shader base/helper clases
 
-This wiki explains the technical aspects of the library and how to write programs using the library. It is oriented to developers who are already familiar with .NET6 development. 
+This wiki explains the technical aspects of the library and how to write programs using the library. It is oriented to developers who are already familiar with modern .NET development. 
 
-If you're just looking for a visualizer, you should look at my [monkey-hi-hat](https://github.com/MV10/monkey-hi-hat) application instead. A Windows binary is available in the [Releases](https://github.com/MV10/monkey-hi-hat/releases) section, and usage is detailed in the [wiki](https://github.com/MV10/monkey-hi-hat/wiki). 
+If you're just looking for a visualizer, you should look at my [monkey-hi-hat](https://github.com/MV10/monkey-hi-hat) application instead. A Windows installer is available in the [Releases](https://github.com/MV10/monkey-hi-hat/releases) section, and usage is detailed in the [wiki](https://github.com/MV10/monkey-hi-hat/wiki). 
 
 There users and developers alike will also find help setting up your Windows or Linux system for audio loopback in the Quick-Start sections, as well as help understanding audio textures and porting or creating visualization shaders, which are also important topics for writing your own eyecandy-based application.
 
@@ -21,3 +21,5 @@ _Major Dependencies_
 * [OpenAL-Soft](https://github.com/kcat/openal-soft)
 * GLFW
 * .NET8
+
+OpenAL and OpenAL-Soft is only required on Linux. Windows can use OpenAL-based audio capture (with a third-party audio loopback driver) but as of eyecandy v3, the default Windows audio capture methodology is to use the internal WASAPI loopback device. (It also provides higher quality data with lower latency.)
