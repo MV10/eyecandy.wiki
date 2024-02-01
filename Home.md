@@ -18,8 +18,8 @@ _Major Dependencies_
 * [OpenTK](https://github.com/opentk/opentk)
 * [NAudio](https://github.com/naudio/NAudio)
 * [FftSharp](https://github.com/swharden/FftSharp)
+* [.NET 8](https://dotnet.microsoft.com/en-us/download)
+* [GLFW](https://github.com/glfw/glfw)
 * [OpenAL-Soft](https://github.com/kcat/openal-soft)
-* GLFW
-* .NET8
 
 OpenAL and OpenAL-Soft is only required on Linux. Windows can use OpenAL-based audio capture (with a third-party audio loopback driver) but as of eyecandy v3, the default Windows audio capture methodology is to use the internal WASAPI loopback device. (It also provides higher quality data with lower latency.)
