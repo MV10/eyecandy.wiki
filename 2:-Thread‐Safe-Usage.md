@@ -1,4 +1,8 @@
-The eyecandy library is multi-threaded, but OpenGL is not inherently thread-safe. When eyecandy updates audio texture data on background threads, it uses a `Mutex` synchronization object to prevent other threads from changing the OpenGL texture activation / binding settings during updates. Library consumers which perform frequent texture updates should also use `Mutex` synchronization when eyecandy audio capture may be active. For example:
+The eyecandy library is multi-threaded, but OpenGL is not inherently thread-safe. When eyecandy updates audio texture data on background threads, it uses a `Mutex` synchronization object to prevent other threads from changing the OpenGL texture activation / binding settings during updates. Library consumers which perform frequent texture updates should also use `Mutex` synchronization when eyecandy audio capture may be active. 
+
+The eyecandy library exposes the string value `AudioTextureEngine.GLTextureMutexName` which allows any other assembly or process to obtain a mutually-exclusive lock around a section of code by referencing that same mutex name.
+
+For example:
 
 ```csharp
 using eyecandy;
